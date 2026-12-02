@@ -8,7 +8,7 @@ export const WEATHER_PRESETS: Record<WeatherPreset, number> = {
   moonlit: 5,
 };
 
-// base sa ANSI C136.10 standard: 0-16 madilim, 17-65 moderate, lagpas 65 maliwanag n
+// base sa ansi c136.10: 0-16 madilim, 17-65 moderate, lagpas 65 maliwanag na
 export function classifyLux(lux: number): LuxInput {
   if (!Number.isFinite(lux) || lux < 0) {
     throw new RangeError(`Lux value must be a finite number >= 0, received: ${lux}`);

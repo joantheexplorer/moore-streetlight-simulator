@@ -159,3 +159,155 @@ export interface SimulationSnapshot {
   zoneLights: ZoneLightStatus[];
   logs: TransitionLogEntry[];
 }
+
+export interface EvaluationStep<S extends string, I extends string, O extends string> {
+  step: number;
+  fromState: S;
+  input: I;
+  toState: S;
+  output: O;
+}
+
+export interface EvaluationResult<S extends string, I extends string, O extends string> {
+  initialState: S;
+  initialOutput: O;
+  inputs: I[];
+  states: S[];
+  outputs: O[];
+  steps: EvaluationStep<S, I, O>[];
+  finalState: S;
+  finalOutput: O;
+}
+
+export type CoupledEvent =
+  | { type: 'lux'; value: number }
+  | { type: 'preset'; preset: WeatherPreset }
+  | { type: 'ir'; zoneId: string; input: IRInput };
+
+export interface CoupledTraceStep {
+  step: number;
+  event: CoupledEvent;
+  luxCategory?: LuxInput;
+  luxTransition?: TransitionResult<LuxState, LuxInput, LuxOutput>;
+  irTransition?: TransitionResult<IRState, IRInput, IROutput> & { zoneId: string };
+  aggregatedIR: IROutput;
+  mainTransitions: TransitionResult<MainState, MainInput, MainOutput>[];
+  mainState: MainState;
+  mainOutput: MainOutput;
+}
+
+export interface CoupledTraceResult {
+  roadConfig: RoadConfig;
+  initialMainState: MainState;
+  initialMainOutput: MainOutput;
+  mainInputs: MainInput[];
+  mainStates: MainState[];
+  mainOutputs: MainOutput[];
+  steps: CoupledTraceStep[];
+  finalMainState: MainState;
+  finalMainOutput: MainOutput;
+}
+
+export interface MachineDefinition<
+  S extends string,
+  I extends string,
+  O extends string,
+> {
+  id: MachineKind;
+  title: string;
+  states: S[];
+  inputAlphabet: I[];
+  outputAlphabet: O[];
+  initialState: S;
+  outputs: Record<S, O>;
+}
+
+export interface MachineDefinitions {
+  lux: MachineDefinition<LuxState, LuxInput, LuxOutput>;
+  ir: MachineDefinition<IRState, IRInput, IROutput>;
+  main: MachineDefinition<MainState, MainInput, MainOutput>;
+}
+
+export interface TransitionTableCell<S extends string, I extends string> {
+  input: I;
+  nextState: S;
+  isSelfLoop: boolean;
+  isUndefined: boolean;
+  isActive: boolean;
+}
+
+export interface TransitionTableRow<
+  S extends string,
+  I extends string,
+  O extends string,
+> {
+  state: S;
+  output: O;
+  isInitial: boolean;
+  isActive: boolean;
+  cells: TransitionTableCell<S, I>[];
+}
+
+export interface TransitionTable<
+  S extends string,
+  I extends string,
+  O extends string,
+> {
+  id: string;
+  title: string;
+  columns: I[];
+  activeState: S;
+  activeOutput: O;
+  lastTransition: LastTransition<S, I> | null;
+  rows: TransitionTableRow<S, I, O>[];
+}
+
+export interface SimulationTransitionTables {
+  lux: TransitionTable<LuxState, LuxInput, LuxOutput>;
+  ir: Record<string, TransitionTable<IRState, IRInput, IROutput>>;
+  main: TransitionTable<MainState, MainInput, MainOutput>;
+}
+
+export type ScenarioAction =
+  | { type: 'setLux'; value: number }
+  | { type: 'setWeatherPreset'; preset: WeatherPreset }
+  | { type: 'spawnVehicle'; zoneId?: string; alias?: string }
+  | { type: 'stepVehicle'; alias: string; nextZoneId?: string }
+  | { type: 'stepAllVehicles' }
+  | { type: 'removeVehicle'; alias: string };
+
+export interface ScenarioExpectation {
+  mainState: MainState;
+  mainOutput: MainOutput;
+  brightZones: string[];
+}
+
+export interface ScenarioStep {
+  label: string;
+  action: ScenarioAction;
+  expected: ScenarioExpectation;
+}
+
+export interface ScenarioDefinition {
+  id: string;
+  title: string;
+  description: string;
+  roadConfig: RoadConfig;
+  steps: ScenarioStep[];
+}
+
+export interface ScenarioStepResult {
+  step: number;
+  label: string;
+  passed: boolean;
+  expected: ScenarioExpectation;
+  actual: ScenarioExpectation;
+  mismatches: string[];
+}
+
+export interface ScenarioRunResult {
+  scenarioId: string;
+  title: string;
+  passed: boolean;
+  steps: ScenarioStepResult[];
+}

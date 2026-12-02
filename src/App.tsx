@@ -28,6 +28,7 @@ function App() {
     stepVehicle,
     stepAllVehicles,
     removeVehicle,
+    reset,
     setRoadConfig,
   } = useStreetlightSimulation();
 
@@ -35,7 +36,7 @@ function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
 
       {/* Header */}
-      <DashboardHeader />
+      <DashboardHeader onReset={reset} />
 
       {/* Dashboard Content */}
       <div className="mx-auto max-w-[1600px] space-y-5 p-4 sm:p-6">

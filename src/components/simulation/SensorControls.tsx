@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 
-
+import { WEATHER_PRESETS } from '../../backend/luxClassifier';
 import type {
   SimulationSnapshot,
   WeatherPreset,
@@ -26,31 +26,31 @@ const weatherPresets: {
   {
     value: 'sunny',
     label: 'Sunny',
-    lux: 500,
+    lux: WEATHER_PRESETS.sunny,
     description: 'Bright daylight',
   },
   {
     value: 'cloudy',
     label: 'Cloudy',
-    lux: 55,
+    lux: WEATHER_PRESETS.cloudy,
     description: 'Moderate ambient light',
   },
   {
     value: 'foggy',
     label: 'Foggy',
-    lux: 35,
+    lux: WEATHER_PRESETS.foggy,
     description: 'Reduced visibility',
   },
   {
     value: 'rainy',
     label: 'Rainy',
-    lux: 25,
-    description: 'Low ambient light',
+    lux: WEATHER_PRESETS.rainy,
+    description: 'Moderate ambient light (rainy)',
   },
   {
     value: 'moonlit',
     label: 'Moonlit',
-    lux: 5,
+    lux: WEATHER_PRESETS.moonlit,
     description: 'Very dark surroundings',
   },
 ];
@@ -78,9 +78,12 @@ function SensorControls({
   const currentLux = snapshot.luxValue ?? 0;
   const currentCategory =
     snapshot.luxCategory?.replace(' LUX', '') ?? 'UNSET';
+  const validSelectedZone = snapshot.zones.some((z) => z.id === selectedZone)
+    ? selectedZone
+    : '';
 
   const handleSpawnVehicle = () => {
-    spawnVehicle(selectedZone || undefined);
+    spawnVehicle(validSelectedZone || undefined);
   };
 
   return (
@@ -139,8 +142,14 @@ function SensorControls({
               Current Lux Reading
             </p>
             <p className="mt-1 text-2xl font-bold text-amber-800">
-              {currentLux}
-              <span className="ml-1 text-sm font-medium">lux</span>
+              {snapshot.luxValue !== null ? (
+                <>
+                  {snapshot.luxValue}
+                  <span className="ml-1 text-sm font-medium">lux</span>
+                </>
+              ) : (
+                '--'
+              )}
             </p>
           </div>
 
@@ -277,7 +286,7 @@ function SensorControls({
         {/* Spawn Vehicle */}
         <div className="flex flex-col gap-2 sm:flex-row">
           <select
-            value={selectedZone}
+            value={validSelectedZone}
             onChange={(event) => setSelectedZone(event.target.value)}
             className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700"
           >

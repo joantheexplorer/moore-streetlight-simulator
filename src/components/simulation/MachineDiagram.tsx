@@ -120,7 +120,7 @@ function MachineDiagram<
                         <span
                           key={input}
                           className={`rounded-md px-2 py-1 text-xs font-medium ${
-                            edge.isActive
+                            edge.isActive && input === graph.lastTransition?.input
                               ? 'bg-amber-200 text-amber-900'
                               : 'bg-slate-100 text-slate-600'
                           }`}

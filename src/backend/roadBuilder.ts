@@ -26,7 +26,7 @@ function buildDoubleLane(lightsPerLane: number): ZoneConfig[] {
 
   const zones: ZoneConfig[] = [];
 
-  // Lane A: papuntang kanan (A1 -> A2 -> ... -> An)
+  // lane a: papuntang kanan (a1 -> a2 -> ... -> an)
   for (let i = 1; i <= lightsPerLane; i++) {
     zones.push({
       id: `A${i}`,
@@ -37,7 +37,7 @@ function buildDoubleLane(lightsPerLane: number): ZoneConfig[] {
     });
   }
 
-  // Lane B: kasalubong na direction (Bn -> ... -> B2 -> B1)
+  // lane b: kasalubong na direction (bn -> ... -> b2 -> b1)
   for (let i = 1; i <= lightsPerLane; i++) {
     zones.push({
       id: `B${i}`,

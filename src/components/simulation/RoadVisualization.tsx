@@ -219,11 +219,11 @@ function RoadVisualization({ snapshot }: RoadVisualizationProps) {
             </div>
 
             <div className="col-start-2 row-start-3 flex items-center justify-center text-lg text-slate-300">
-              →
+              ←
             </div>
 
             <div className="col-start-2 row-start-4 flex items-center justify-center text-lg text-slate-300">
-              ←
+              →
             </div>
 
             <div className="col-start-5 row-start-3 flex items-center justify-center text-lg text-slate-300">
@@ -235,11 +235,11 @@ function RoadVisualization({ snapshot }: RoadVisualizationProps) {
             </div>
 
             <div className="col-start-3 row-start-5 flex items-center justify-center text-lg text-slate-300">
-              ↑
+              ↓
             </div>
 
             <div className="col-start-4 row-start-5 flex items-center justify-center text-lg text-slate-300">
-              ↓
+              ↑
             </div>
 
           </div>
