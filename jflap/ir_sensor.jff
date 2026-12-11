@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.--><structure>
+	<type>moore</type>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="Zone Clear">
+			<x>180.0</x>
+			<y>200.0</y>
+			<initial/>
+			<output>SIG_CLEAR</output>
+		</state>
+		<state id="1" name="Zone Occupied">
+			<x>500.0</x>
+			<y>200.0</y>
+			<output>SIG_DETECT</output>
+		</state>
+		<!--The list of transitions.-->
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>CLEAR</read>
+			<transout>SIG_CLEAR</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>DETECT</read>
+			<transout>SIG_DETECT</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>0</to>
+			<read>CLEAR</read>
+			<transout>SIG_CLEAR</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>DETECT</read>
+			<transout>SIG_DETECT</transout>
+		</transition>
+	</automaton>
+</structure>

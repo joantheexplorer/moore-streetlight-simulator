@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.--><structure>
+	<type>moore</type>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="q0">
+			<x>100.0</x>
+			<y>260.0</y>
+			<label>Check</label>
+			<initial/>
+			<output>(off, 0)</output>
+		</state>
+		<state id="1" name="q1">
+			<x>520.0</x>
+			<y>80.0</y>
+			<label>Daytime</label>
+			<output>(off, 0)</output>
+		</state>
+		<state id="2" name="q2">
+			<x>390.0</x>
+			<y>220.0</y>
+			<label>Dim-Mode</label>
+			<output>(dim, 0)</output>
+		</state>
+		<state id="3" name="q3">
+			<x>620.0</x>
+			<y>340.0</y>
+			<label>Baseline-Mode</label>
+			<output>(normal, 0)</output>
+		</state>
+		<state id="4" name="q4">
+			<x>300.0</x>
+			<y>540.0</y>
+			<label>Object-Detected</label>
+			<output>(full, 1)</output>
+		</state>
+		<state id="5" name="q5">
+			<x>760.0</x>
+			<y>540.0</y>
+			<label>Advance-Illumination</label>
+			<output>(full, 0)</output>
+		</state>
+		<!--The list of transitions.-->
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>HIGH</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>2</to>
+			<read>MED</read>
+			<transout>(dim, 0)</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>3</to>
+			<read>LOW</read>
+			<transout>(normal, 0)</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>SIG_DETECT</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>SIG_CLEAR</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>ADVANCE_IN</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>0</to>
+			<read>ADVANCE_CLEAR</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>HIGH</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read>MED</read>
+			<transout>(dim, 0)</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>3</to>
+			<read>LOW</read>
+			<transout>(normal, 0)</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>SIG_DETECT</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>SIG_CLEAR</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>ADVANCE_IN</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>ADVANCE_CLEAR</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>1</to>
+			<read>HIGH</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>MED</read>
+			<transout>(dim, 0)</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>3</to>
+			<read>LOW</read>
+			<transout>(normal, 0)</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>4</to>
+			<read>SIG_DETECT</read>
+			<transout>(full, 1)</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>SIG_CLEAR</read>
+			<transout>(dim, 0)</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>5</to>
+			<read>ADVANCE_IN</read>
+			<transout>(full, 0)</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>ADVANCE_CLEAR</read>
+			<transout>(dim, 0)</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>1</to>
+			<read>HIGH</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>2</to>
+			<read>MED</read>
+			<transout>(dim, 0)</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>3</to>
+			<read>LOW</read>
+			<transout>(normal, 0)</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>4</to>
+			<read>SIG_DETECT</read>
+			<transout>(full, 1)</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>3</to>
+			<read>SIG_CLEAR</read>
+			<transout>(normal, 0)</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>5</to>
+			<read>ADVANCE_IN</read>
+			<transout>(full, 0)</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>3</to>
+			<read>ADVANCE_CLEAR</read>
+			<transout>(normal, 0)</transout>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>1</to>
+			<read>HIGH</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>MED</read>
+			<transout>(full, 1)</transout>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>LOW</read>
+			<transout>(full, 1)</transout>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>SIG_DETECT</read>
+			<transout>(full, 1)</transout>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>3</to>
+			<read>SIG_CLEAR</read>
+			<transout>(normal, 0)</transout>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>ADVANCE_IN</read>
+			<transout>(full, 1)</transout>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>ADVANCE_CLEAR</read>
+			<transout>(full, 1)</transout>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>1</to>
+			<read>HIGH</read>
+			<transout>(off, 0)</transout>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>5</to>
+			<read>MED</read>
+			<transout>(full, 0)</transout>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>5</to>
+			<read>LOW</read>
+			<transout>(full, 0)</transout>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>4</to>
+			<read>SIG_DETECT</read>
+			<transout>(full, 1)</transout>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>5</to>
+			<read>SIG_CLEAR</read>
+			<transout>(full, 0)</transout>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>5</to>
+			<read>ADVANCE_IN</read>
+			<transout>(full, 0)</transout>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>3</to>
+			<read>ADVANCE_CLEAR</read>
+			<transout>(normal, 0)</transout>
+		</transition>
+	</automaton>
+</structure>

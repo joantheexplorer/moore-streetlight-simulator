@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.--><structure>
+	<type>moore</type>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="Start">
+			<x>120.0</x>
+			<y>260.0</y>
+			<initial/>
+			<output>WAIT</output>
+		</state>
+		<state id="1" name="Bright">
+			<x>420.0</x>
+			<y>100.0</y>
+			<output>HIGH</output>
+		</state>
+		<state id="2" name="Moderate">
+			<x>640.0</x>
+			<y>260.0</y>
+			<output>MED</output>
+		</state>
+		<state id="3" name="Dark">
+			<x>420.0</x>
+			<y>420.0</y>
+			<output>LOW</output>
+		</state>
+		<!--The list of transitions.-->
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>HIGH LUX</read>
+			<transout>HIGH</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>2</to>
+			<read>MED LUX</read>
+			<transout>MED</transout>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>3</to>
+			<read>LOW LUX</read>
+			<transout>LOW</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>HIGH LUX</read>
+			<transout>HIGH</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read>MED LUX</read>
+			<transout>MED</transout>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>3</to>
+			<read>LOW LUX</read>
+			<transout>LOW</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>1</to>
+			<read>HIGH LUX</read>
+			<transout>HIGH</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>MED LUX</read>
+			<transout>MED</transout>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>3</to>
+			<read>LOW LUX</read>
+			<transout>LOW</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>1</to>
+			<read>HIGH LUX</read>
+			<transout>HIGH</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>2</to>
+			<read>MED LUX</read>
+			<transout>MED</transout>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>3</to>
+			<read>LOW LUX</read>
+			<transout>LOW</transout>
+		</transition>
+	</automaton>
+</structure>

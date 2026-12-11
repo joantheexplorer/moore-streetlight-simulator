@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Gold streetlight icon</title>
+  <desc id="desc">An animated gold streetlight icon with centered downward light rays.</desc>
+  <defs>
+    <linearGradient id="cone-grad" x1="39" y1="24" x2="39" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff08a" stop-opacity="0.96" />
+      <stop offset="55%" stop-color="#f8c828" stop-opacity="0.54" />
+      <stop offset="100%" stop-color="#e5a810" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .cone {
+        animation: conePulse 2.4s ease-in-out infinite;
+      }
+      .bulb {
+        animation: bulbPulse 2.4s ease-in-out infinite;
+      }
+      .rays {
+        animation: raysPulse 2.4s ease-in-out infinite;
+        transform-origin: 39px 24px;
+      }
+      @keyframes conePulse {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 0.95; }
+      }
+      @keyframes bulbPulse {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+      @keyframes raysPulse {
+        0%, 100% {
+          opacity: 0.52;
+          transform: translateY(0px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(1.2px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cone, .bulb, .rays {
+          animation: none;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Dark obsidian badge for crisp contrast on light and dark browser tabs -->
+
+  <!-- Soft light cone centered beneath lamp head (x = 39) -->
+  <polygon class="cone" points="31,24 47,24 56,54 22,54" fill="url(#cone-grad)" />
+
+  <!-- Lamp post base, mast, and curved arm -->
+  <g fill="none" stroke="#f8d048" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 55 H24" />
+    <path d="M17 55 V18 Q17 12 23 12 H39" />
+  </g>
+
+  <!-- Lamp head centered at x = 39 -->
+  <path d="M28 22 C28 15.5 33 13 39 13 C45 13 50 15.5 50 22 Z" fill="#f8d048" />
+  <ellipse class="bulb" cx="39" cy="23.5" rx="6.2" ry="2.6" fill="#fff6c2" />
+
+  <!-- Symmetrical centered downward rays below x = 39 -->
+  <g class="rays" fill="none" stroke="#ffe078" stroke-width="3.2" stroke-linecap="round">
+    <path d="M32.5 30 L27.5 41" />
+    <path d="M39 31 L39 43" />
+    <path d="M45.5 30 L50.5 41" />
+  </g>
+</svg>

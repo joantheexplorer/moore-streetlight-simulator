@@ -1,0 +1,271 @@
+/* =========================================
+   LET THERE BE MOORE LIGHT
+   GLOBAL THEME VARIABLES
+   Dark mode is the default
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --color-bg: #101010;
+  --color-surface: #1c1a16;
+  --color-surface-elevated: #252119;
+  --color-surface-panel: #1d1607;
+  --color-surface-hover: #282820;
+  --color-surface-inset: #0c0b09;
+  --color-backdrop: rgba(8, 8, 6, 0.72);
+
+  /* Borders */
+  --color-border: #403818;
+  --color-border-subtle: #302818;
+  --color-border-strong: #66521C;
+
+  /* Typography */
+  --color-text: #F5F0DC;
+  --color-text-secondary: #B8B19A;
+  --color-text-muted: #827C69;
+  --color-text-inverse: #181810;
+
+  /* Primary accent */
+  --color-primary: #F8D048;
+  --color-primary-text: #F8D048;
+  --color-primary-hover: #FFE078;
+  --color-primary-active: #E5B928;
+  --color-primary-subtle: rgba(67, 53, 19, 0.75);
+  --color-primary-muted: #66521C;
+
+  /* Status colors */
+  --color-success: #A8C78A;
+  --color-success-subtle: rgba(168, 199, 138, 0.14);
+  --color-warning: #F8D048;
+  --color-warning-subtle: rgba(248, 208, 72, 0.14);
+  --color-danger: #D97868;
+  --color-danger-subtle: rgba(217, 120, 104, 0.14);
+  --color-info: #8BAFC8;
+  --color-info-subtle: rgba(139, 175, 200, 0.14);
+
+  /* Interactive */
+  --color-focus: #F8D048;
+  --color-selection: rgba(248, 208, 72, 0.25);
+
+  /* Button Hover & Interaction Tokens */
+  --btn-transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 180ms ease, transform 140ms ease;
+  --btn-primary-hover-shadow: 0 4px 14px rgba(248, 208, 72, 0.24);
+  --btn-secondary-hover-border: #786327;
+  --btn-secondary-hover-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  --btn-danger-hover-border: #e08677;
+  --btn-danger-hover-shadow: 0 3px 12px rgba(217, 120, 104, 0.2);
+  --btn-tab-hover-bg: rgba(245, 240, 220, 0.06);
+  --btn-chip-hover-border: #66521C;
+  --btn-chip-active-hover-shadow: 0 0 0 1px rgba(248, 208, 72, 0.35), 0 3px 10px rgba(248, 208, 72, 0.14);
+  --btn-ghost-hover-bg: rgba(245, 240, 220, 0.08);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-gold: rgba(255, 213, 74, 0.5);
+
+  /* Subtle Ambient Flashlight Background */
+  --bg-spotlight-size: 560px;
+  --bg-spotlight-core: rgba(248, 208, 72, 0.085);
+  --bg-spotlight-mid: rgba(248, 208, 72, 0.028);
+  --bg-ambient-lamp: rgba(248, 208, 72, 0.055);
+  --bg-ambient-vignette: rgba(0, 0, 0, 0.32);
+
+  /* Layout Sizing */
+  --dashboard-max-width: 1740px;
+  --workspace-panel-height: 530px;
+  --fsm-diagram-min-height: 250px;
+
+  /* Road Scene Lux-Reactive Environment */
+  --road-ambient-wait: #171613;
+  --road-ambient-low: #090b10;
+  --road-ambient-med: #1b2029;
+  --road-ambient-high: #323a44;
+
+  --road-verge-wait: #201e19;
+  --road-verge-low: #101319;
+  --road-verge-med: #242930;
+  --road-verge-high: #3f484f;
+
+  --road-asphalt: #26272b;
+  --road-asphalt-inner: #2c2d32;
+  --road-curb: #4e493d;
+  --road-shoulder: #353229;
+  --road-marking: #dfd8c0;
+  --road-marking-center: #f0c446;
+  --road-crosswalk: #dcd5be;
+  --road-pole: #8e8979;
+  --road-lamp-housing: #302d24;
+  --road-hud-bg: rgba(20, 19, 15, 0.84);
+
+  /* Landing Page (Gold, Yellow, Black & Dark) */
+  --landing-sky-top: #070706;
+  --landing-sky-mid: #12100a;
+  --landing-sky-bottom: #211a0c;
+  --landing-sky-cursor-core: rgba(248, 208, 72, 0.22);
+  --landing-sky-cursor-mid: rgba(248, 208, 72, 0.075);
+  --landing-sky-cursor-ring: rgba(248, 208, 72, 0.26);
+  --landing-star-color: #fde9a2;
+  --landing-cloud-color: rgba(255, 245, 201, 0.12);
+  --landing-horizon: #15120c;
+  --landing-road: #1c1914;
+  --landing-road-border: #4a3d1c;
+  --landing-road-stripe: rgba(248, 208, 72, 0.6);
+  --landing-pole: #665d48;
+  --landing-lamp-head: #2e291d;
+  --landing-car-body: #e5b928;
+  --landing-car-cabin: #f8d048;
+  --landing-car-window: #292316;
+  --landing-car-wheel: #0c0b08;
+  --landing-car-rim: #c4bba0;
+  --landing-footer-bg: rgba(14, 13, 9, 0.92);
+}
+
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --color-bg: #F8F8F0;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F2F1E9;
+  --color-surface-panel: #FCFAF6;
+  --color-surface-hover: #E8E4D8;
+  --color-surface-inset: #F0EFE7;
+  --color-backdrop: rgba(28, 25, 18, 0.45);
+
+  /* Borders */
+  --color-border: #E0DED0;
+  --color-border-subtle: #ECEAE0;
+  --color-border-strong: #D4CBAA;
+
+  /* Typography */
+  --color-text: #242018;
+  --color-text-secondary: #686354;
+  --color-text-muted: #8C8778;
+  --color-text-inverse: #1C1912;
+
+  /* Primary accent */
+  --color-primary: #F8D048;
+  --color-primary-text: #9A7209;
+  --color-primary-hover: #EAC13A;
+  --color-primary-active: #D5A920;
+  --color-primary-subtle: #FFF5C9;
+  --color-primary-muted: #E9D58B;
+
+  /* Status colors */
+  --color-success: #466B2F;
+  --color-success-subtle: rgba(70, 107, 47, 0.12);
+  --color-warning: #A77A12;
+  --color-warning-subtle: rgba(167, 122, 18, 0.13);
+  --color-danger: #B94F43;
+  --color-danger-subtle: rgba(185, 79, 67, 0.12);
+  --color-info: #3D6F8E;
+  --color-info-subtle: rgba(61, 111, 142, 0.12);
+
+  /* Interactive */
+  --color-focus: #B58B19;
+  --color-selection: rgba(248, 208, 72, 0.30);
+
+  /* Button Hover & Interaction Tokens */
+  --btn-transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 180ms ease, transform 140ms ease;
+  --btn-primary-hover-shadow: 0 4px 14px rgba(181, 139, 25, 0.26);
+  --btn-secondary-hover-border: #BFA86A;
+  --btn-secondary-hover-shadow: 0 3px 10px rgba(50, 40, 10, 0.09);
+  --btn-danger-hover-border: #B94F43;
+  --btn-danger-hover-shadow: 0 3px 10px rgba(185, 79, 67, 0.16);
+  --btn-tab-hover-bg: rgba(36, 32, 24, 0.055);
+  --btn-chip-hover-border: #CBB87A;
+  --btn-chip-active-hover-shadow: 0 0 0 1px rgba(181, 139, 25, 0.28), 0 3px 10px rgba(181, 139, 25, 0.14);
+  --btn-ghost-hover-bg: rgba(36, 32, 24, 0.07);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(50, 40, 10, 0.05);
+  --shadow-md: 0 6px 18px rgba(50, 40, 10, 0.08);
+  --shadow-lg: 0 12px 32px rgba(50, 40, 10, 0.12);
+  --shadow-gold: rgba(181, 139, 25, 0.32);
+
+  /* Subtle Ambient Flashlight Background */
+  --bg-spotlight-size: 580px;
+  --bg-spotlight-core: rgba(248, 208, 72, 0.16);
+  --bg-spotlight-mid: rgba(248, 208, 72, 0.055);
+  --bg-ambient-lamp: rgba(248, 208, 72, 0.11);
+  --bg-ambient-vignette: rgba(80, 68, 36, 0.05);
+
+  /* Layout Sizing */
+  --dashboard-max-width: 1740px;
+  --workspace-panel-height: 530px;
+  --fsm-diagram-min-height: 250px;
+
+  /* Road Scene Lux-Reactive Environment */
+  --road-ambient-wait: #eae7dc;
+  --road-ambient-low: #1e2330;
+  --road-ambient-med: #9aa4b0;
+  --road-ambient-high: #dde6d8;
+
+  --road-verge-wait: #dfdcd0;
+  --road-verge-low: #272d3c;
+  --road-verge-med: #aeb7c0;
+  --road-verge-high: #cfe0c8;
+
+  --road-asphalt: #45474e;
+  --road-asphalt-inner: #4d5058;
+  --road-curb: #c7c1af;
+  --road-shoulder: #b6b19f;
+  --road-marking: #f6f4ec;
+  --road-marking-center: #f5c842;
+  --road-crosswalk: #f2efe5;
+  --road-pole: #6e695c;
+  --road-lamp-housing: #3e3a31;
+  --road-hud-bg: rgba(255, 255, 255, 0.88);
+
+  /* Landing Page (Warm Ivory, Gold & Obsidian) */
+  --landing-sky-top: #f3e6be;
+  --landing-sky-mid: #faf3dc;
+  --landing-sky-bottom: #fdfbf2;
+  --landing-sky-cursor-core: rgba(248, 208, 72, 0.36);
+  --landing-sky-cursor-mid: rgba(213, 169, 32, 0.13);
+  --landing-sky-cursor-ring: rgba(181, 139, 25, 0.28);
+  --landing-star-color: #d5a920;
+  --landing-cloud-color: rgba(255, 252, 240, 0.82);
+  --landing-horizon: #e8e1cc;
+  --landing-road: #343028;
+  --landing-road-border: #8a784c;
+  --landing-road-stripe: rgba(248, 208, 72, 0.78);
+  --landing-pole: #6c634f;
+  --landing-lamp-head: #3b3528;
+  --landing-car-body: #242018;
+  --landing-car-cabin: #3c3629;
+  --landing-car-window: #f5e6b8;
+  --landing-car-wheel: #12100c;
+  --landing-car-rim: #d4cbaa;
+  --landing-footer-bg: rgba(240, 236, 222, 0.94);
+}
+
+
+/* =========================================
+   GLOBAL BASE STYLES
+========================================= */
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+::selection {
+  background: var(--color-selection);
+}
